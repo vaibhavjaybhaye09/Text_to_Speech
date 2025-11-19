@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Text To Speech</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="container">
+<h1>Text to Speech (EN/HI/MR)</h1>
+
+<form action="/convert/" method="post">
+    {% csrf_token %}
+    <label>Language</label>
+    <select name="language">
+        <option value="en">English</option>
+        <option value="hi">Hindi</option>
+        <option value="mr">Marathi</option>
+    </select>
+    <label>Select Voice</label>
+<select name="voice">
+    <option value="alloy">Alloy (Male Natural)</option>
+    <option value="verse">Verse (Deep Male)</option>
+    <option value="shimmer">Shimmer (Soft Female)</option>
+    <option value="nova">Nova (Bright Female)</option>
+    <option value="coral">Coral (Warm Voice)</option>
+</select>
+
+
+    <label>Enter Text</label>
+    <textarea name="text" required></textarea>
+
+    <button type="submit">Convert</button>
+</form>
+
+{% if success %}
+<div class="success">{{ success }}</div>
+<audio controls>
+    <source src="{{ audio_url }}" type="audio/mpeg">
+</audio>
+<p><a href="{{ audio_url }}" download>Download MP3</a></p>
+{% endif %}
+
+{% if error %}
+<div class="error">{{ error }}</div>
+{% endif %}
+</div>
+</body>
+</html>
